@@ -42,7 +42,7 @@
 \begin{document}
 
 
-\title{Bumps, bumps, and more bumps: Model-independent evidence for features in the primary mass distribution of the Binary Black Hole population}
+\title{Bumps, bumps, and more bumps: Model-independent evidence for features at $\sim20\,\Msun$ and $\sim60\,\Msun$ in the primary mass distribution of the Binary Black Hole population}
 
 \author{Sofía Álvarez-López\,\orcidlink{0009-0003-8040-4936}}\email{sofiaal@mit.edu}
 \affiliation{LIGO Laboratory, Massachusetts Institute of Technology, Cambridge, MA 02139, USA}
@@ -62,16 +62,27 @@
 \affiliation{Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA}
 \affiliation{Department of Physics, Massachusetts Institute of Technology, Cambridge, MA 02139, USA}
 
-\author{\textcolor{red}{friends}}
+\author{Amanda Farah}
+\affiliation{Canadian Institute for Theoretical Astrophysics, University of Toronto, 60 St George St, Toronto, ON M5S 3H8, Canada}
+
+%\author{\textcolor{red}{friends}}
 
 
 \date{\today}
 
 \begin{abstract}
-This is the abstract
+Structure in the mass distribution of merging binary black holes (BBHs) can shed light on the astrophysical processes that shape the population.
+While previous studies have reported hints of additional structure beyond the prominent features near $10\,\Msun$ and $30\,\Msun$, its significance and morphology remain uncertain and sensitive to modeling assumptions.
+In this \emph{Letter}, we analyze the GWTC-5.0 dataset with two independent mixture models that combine parametric peaks with a flexible continuum.
+Despite substantially different modeling assumptions, we find striking agreement between the primary-mass distributions inferred with the two models.
+Across all our analyses, we identify a dip near $13\,\Msun$ and a peak near $20\,\Msun$, with remarkably consistent locations.
+When we model the $\sim30\,\Msun$ feature parametrically, we recover each of these features in more than \textcolor{red}{$92\%$} of posterior draws.
+We further find evidence that the power-law prescription of the GWTC-5.0 \Default model is not sufficiently flexible to describe these features.
+We find hints of additional structure near $60\,\Msun$ on top of the steep power-law decline of the \Default model, particularly when we model the $\sim30\,\Msun$ feature parametrically.
+This additional structure, along with the continuum's broad effective-spin distribution and support for unequal-mass binaries, is consistent with a contribution from hierarchical mergers to the BBH population.
 \end{abstract}
 
-%\input{introduction}
+
 \section{Introduction}
 \label{sec:introduction}
 
@@ -101,13 +112,16 @@ In particular, combining parametric and flexible components allows us to model p
 %Moreover, different components can have distinct mass-ratio and spin distributions, allowing us to account for differences in the properties of the underlying subpopulations.
 
 In this \emph{Letter}, we use two entirely independent mixture models that combine parametric components with either \PixelPop~\citep{Alvarez-Lopez:inprep} or \Gwinferno~\citep{Edelman:2022ydv,Godfrey:2023oxb} to infer the \ac{BBH} primary-mass distribution, $p(m_1)$.
-Despite substantially different assumptions about the parametric peaks, the flexible component, and the distributions of other source parameters, we find striking agreement between the two models. Our main findings are \sa{TBD!}:
+Despite substantially different assumptions about the parametric peaks, the flexible component, and the distributions of other source parameters, we find striking agreement between the two models. Our main findings are:
 
-\sa{We find higher evidence than in the past about the dip 13 / peak at 20 and tentative evidence for 60 Msun (see Sec. X).}
+\begin{enumerate}
+    %\item We find stronger evidence than in previous studies for a dip near $13\,\Msun$ and a peak near $20\,\Msun$, while the evidence for additional structure near $60\,\Msun$ remains tentative.% 
+    \item \sa{We find higher evidence than in the past about the dip 13 / peak at 20 and tentative evidence for 60 Msun. Also the locations are quite remarkable, at most 2 Msun apart, across all analyses. (see Sec. 3.2).}
+    \item We find evidence that the power-law prescription of the \ac{GWTC-5} \Default \ac{BBH} model is not sufficiently flexible to describe the variation in $p(m_1)$ between $13\,\Msun$ and $20\,\Msun$, with similar, albeit weaker, evidence between $45\,\Msun$ and $60\,\Msun$. %\item \sa{We find evidence that peak/dip structure come together such that a single powerlaw continuum model of the LVK is not sufficient. }
+    \item The locations of the features inferred with the two mixture models are remarkably consistent, despite the different resolutions and modeling assumptions adopted for the flexible continuum in both variants. %\item \sa{Location of features is remarkably consistent across two entirely different nonparametric models, with different scales and configurations.}
+\end{enumerate}
 
-\sa{More evidence that peak/dip structure come together such that a single powerlaw continuum model of the LVK is not sufficient. }
 
-\sa{Location of features is absolutely consistent across two entirely different nonparametric models, with different scales and configurations.}
 
 % \begin{enumerate}
 %     \item Both mixture models recover remarkably similar primary-mass distributions, including the locations and amplitudes of additional features beyond the global peak near $10\,\Msun$.
@@ -119,8 +133,13 @@ Despite substantially different assumptions about the parametric peaks, the flex
  
 \section{Methods}\label{sec:methods}
 
-We analyze 259 events from \acs{GWTC-5} with false-alarm rates below $1\,\mathrm{yr}^{-1}$~\citep{LIGOScientific:2026wfs}, using the individual-event posterior samples publicly released by the \acs{LVK} collaboration~\citep{ligo_scientific_collaboration_and_virgo_2026_20348005,ligo_scientific_collaboration_and_virgo_2026_20348006}.
+We analyze 259 events from \acs{GWTC-5} with false-alarm rates below $1\,\mathrm{yr}^{-1}$~\citep{LIGOScientific:2026wfs}, using the individual-event posterior samples publicly released by the \acs{LVK} collaboration~\citep{ligo_scientific_collaboration_and_virgo_2026_20348005,ligo_scientific_collaboration_and_virgo_2026_20348006}. For events in \acs{GWTC-3} and earlier catalogs, we use posterior samples generated with the \textsc{IMRPhenomXPHM} waveform model~\citep{Pratten:2020ceb}.
+For events in \acs{GWTC-4} and \acs{GWTC-5}, we use \textsc{NRSur7dq4} samples when available and \textsc{IMRPhenomXPHM-SpinTaylor} samples otherwise.
+Although our waveform choices differ slightly from those adopted in some of the analyses in~\citet{LIGOScientific:2026wfs}, they increase the number of posterior samples per event from \textcolor{red}{1993} to 6913, reducing the parameter-estimation contribution to the log-likelihood variance~\citep{Vitale-Salvatore:inprep}.
+
 We infer population properties using the standard hierarchical Bayesian framework for gravitational-wave population inference~\citep{Mandel:2018mve,Thrane:2018qnx,Vitale:2020aaz,Essick:2023upv}.
+To account for selection effects, we use sensitivity estimates for \ac{BBH} systems over O1--O4b from a simulation campaign~\citep{Essick:2025zed,ligo_scientific_collaboration_2026_19500052}.
+We evaluate the population likelihood using Monte Carlo integration and limit the variance of the log-likelihood estimate to be less than one during inference~\citep{Tiwari:2017ndi,Essick:2022ojx,Talbot:2023pex,Heinzel:2025ogf}.
 
 We model the \ac{BBH} primary-mass distribution as a mixture of parametric peak(s) and a flexible component (hereafter, the continuum).
 We describe the continuum using either \PixelPop~\citep{Heinzel:2024jlc} or \Gwinferno~\citep{Edelman:2022ydv}.
@@ -144,10 +163,10 @@ Throughout this \emph{Letter}, we report numerical results for \PPMixture (\Gwin
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{plots/m1-ppd.pdf}
-\caption{The primary-mass distribution of the \ac{BBH} population inferred with \PPMixture and \GwinfMixture for the \oneparpeak (top) and \twoparpeaks (bottom) variants.
-The left panels show the total distribution, with \PPMixture in green and \GwinfMixture in pink, while the right panels show the contributions from the individual components: the continuum (purple) and the parametric peaks near $10\,\Msun$ (blue) and $30\,\Msun$ (orange).
+\caption{The primary-mass distribution of the \ac{BBH} population inferred with \PPMixture and \GwinfMixture for the \oneparpeak (left) and \twoparpeaks (right) variants.
+The upper panels show the total distribution, with \PPMixture in green and \GwinfMixture in pink, while the bottom panels show the contributions from the individual components: the continuum (purple) and the parametric peaks near $10\,\Msun$ (blue) and $30\,\Msun$ (orange).
 Solid (dashed) lines show the posterior medians for \PPMixture (\GwinfMixture), with shaded regions indicating the 90\% symmetric credible intervals.
-For comparison, the dotted black lines in the left panels show the 90\% credible interval inferred with the \ac{GWTC-5} \Default \ac{BBH} model~\citep{LIGOScientific:2026ctl}. \sa{Add a legend based on Ben's proposal.}\sv{Switch the y axis label and titles. The prob m1 must be in the y axis, not the title. Center the title so that it covers both columns} }
+For comparison, the dotted black lines in the upper panels show the 90\% credible interval inferred with the \ac{GWTC-5} \Default \ac{BBH} model~\citep{LIGOScientific:2026ctl}. \sa{Add a legend based on Ben's proposal.} }
 \label{fig:m1-ppd}
 \end{figure*}
 
@@ -158,254 +177,175 @@ The left panels show the total distribution, $p(m_1)$, inferred with \PPMixture 
 
 In both variants, we find striking agreement between \PPMixture and \GwinfMixture, despite the significantly different modeling assumptions adopted for each model.
 Both methods recover the global peak near $10\,\Msun$, as well as additional structure with similar locations and amplitudes at higher masses.
-With \oneparpeak, the continuum shows a dip near $13\,\Msun$~\citep{Legred:2026oiz}, and peaks near $20\,\Msun$ and $30\,\Msun$.
-We also find a shoulder near $60\,\Msun$ in the continuum of both mixture models, which becomes more prominent when we model the $\sim30\,\Msun$ feature parametrically with \twoparpeaks. 
+With \oneparpeak, the continuum shows a dip near $13\,\Msun$, and peaks near $20\,\Msun$ and $30\,\Msun$.
+We also find a shoulder near $60\,\Msun$ in the continuum of both mixture models, which becomes more prominent when we model the $\sim30\,\Msun$ feature parametrically with \twoparpeaks.
 
 We find that the inferred mixing fractions also agree between our two models.
 With \oneparpeak, we infer a continuum mixing fraction of \textcolor{red}{$\xi_c=0.36^{+0.21}_{-0.12}$} (\textcolor{red}{$0.29^{+0.19}_{-0.13}$}).
 With \twoparpeaks, $\xi_c$ decreases to \textcolor{red}{$0.19^{+0.17}_{-0.09}$} (\textcolor{red}{$0.17^{+0.16}_{-0.08}$}), as the feature near $30\,\Msun$ is described by a second parametric component with \textcolor{red}{$\xi_{30\,\Msun}=0.14^{+0.07}_{-0.05}$} (\textcolor{red}{$0.15^{+0.09}_{-0.06}$}).
 
-\sa{When we dont model the 35 Msun feature parametrically, it's more peaky... (send reader to appendix)... There's some uncertainty in the location of 30/35, we call it here 30. Measure it from our posteriors and say that it has shifted over time.}
+In the remainder of this \emph{Letter}, we focus on the structure near $20\,\Msun$ and $60\,\Msun$.
+In App.~\ref{app:30-Msun}, we further characterize the structure at $\sim30\Msun$ and find stronger support for a peak in $p(m_1)$ when we model it as part of the flexible continuum rather than parametrically.
 
-\subsection{Evidence for additional structure relative to the \ac{GWTC-5} \Default \ac{BBH} model}\label{sec:comparison-gwtc5}
-
-To assess the support for additional structure recovered by our mixture models, we compare our inferred distributions with that of the \ac{GWTC-5} \Default \ac{BBH} model (hereafter, $p_{\mathrm{LVK}}(m_1)$) using the log-ratio $r(m_1)\equiv\ln[p(m_1)/p_{\mathrm{LVK}}(m_1)]$.
-Figure~\ref{fig:m1-ratio} shows the posterior on $r(m_1)$ (top panels), and the probability that $r(m_1)>0$ (bottom panels), calculated by randomly pairing each \PPMixture and \GwinfMixture draw with a \Default \ac{BBH} \ac{GWTC-5} draw~\citep{ligo_scientific_collaboration_2026_20292639}. We define the statistics used throughout this section in Tab.~\ref{tab:stats-definitions}.
+\subsection{Evidence for additional structure relative to the GWTC-5.0 \Default BBH model}\label{sec:comparison-gwtc5}
 
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{plots/m1-ratio.pdf}
-\caption{\textcolor{red}{Ratio between our mixture models and \ac{GWTC-5}}. \sa{Comment to Salvo: If I instead plot $P(r>\epsilon)$ and $P(r<-\epsilon)$, the results are qualitatively similar, although the probabilities decrease slightly. After giving this some more thought, I'm not sure how informative it is to introduce a threshold in the pointwise comparison, particularly given the fluctuations between neighboring PixelPop bins. However, I think using a value of $\epsilon$ for the integrated statistics $R > \epsilon$, $C>\epsilon$, where these small-scale fluctuations are less relevant, would be useful (maybe $\epsilon=0.1$ and do $\epsilon=0.2$ (also $\epsilon=0$?) in an appendix ). Let me know your thoughts!} \sa{Think if we want to highlight the intervals here, it might be a good idea.}}
+\caption{\textit{Top panels:} Pointwise log-ratio $r(m_1)$ between the primary-mass distributions inferred with our mixture models and the \ac{GWTC-5} \Default \ac{BBH} model, using the \oneparpeak (left) and \twoparpeaks (right) variants.
+The solid green (dashed pink) lines show the posterior medians for \PPMixture (\GwinfMixture), with the central 90\% credible intervals shaded.
+\textit{Bottom panels:} Posterior probability that $r(m_1)>0$, i.e., that the probability density inferred with our mixture models is higher than $p_{\mathrm{LVK}}(m_1)$ at a given primary mass.
+\sa{Think if we want to highlight the intervals here, it might be a good idea.}}
 \label{fig:m1-ratio}
 \end{figure*}
 
+To quantify the support for the additional structure recovered by our mixture models relative to the \ac{GWTC-5} \Default \ac{BBH} model (hereafter, $p_{\mathrm{LVK}}(m_1)$), we compute the ratio $r(m_1)\equiv\ln[p(m_1)/p_{\mathrm{LVK}}(m_1)]$.
+Figure~\ref{fig:m1-ratio} shows the posterior on $r(m_1)$ (top panels), and the probability that $r(m_1)>0$ (bottom panels), calculated by randomly pairing each \PPMixture and \GwinfMixture posterior draw with a \Default \ac{BBH} \ac{GWTC-5} posterior draw~\citep{ligo_scientific_collaboration_2026_20292639}. 
+
+Although $r(m_1)$ is consistent with zero across the entire mass range, we find hints of a lower probability density than $p_{\mathrm{LVK}}(m_1)$ near \textcolor{red}{$13\,\Msun$} and \textcolor{red}{$45\,\Msun$}, and a higher probability density near \textcolor{red}{$20\,\Msun$} and \textcolor{red}{$60\,\Msun$} with both mixture models.
+We find stronger support for these residual features with \twoparpeaks, which may reflect a greater flexibility of the continuum to reveal additional structure when the $\sim30\,\Msun$ feature is modeled parametrically.
+
+However, the locations and widths of the residual features may vary across posterior draws, limiting our ability to assess their significance from $r(m_1)$ alone.
+We therefore compute two statistics that compare the inferred distributions over mass intervals rather than at individual values of $m_1$ (see Tab.~\ref{tab:stats-definitions} for a summary).
+Integrating over mass reduces the effect of small fluctuations in $p(m_1)$, particularly between neighboring \PixelPop bins.
+We identify four mass intervals, which we label according to the approximate locations of the residual features they surround: $13\,\Msun$, $20\,\Msun$, $45\,\Msun$, and $60\,\Msun$.
+
+To select these intervals, we take the median $r(m_1)$ curves of our four analyses (\PPMixture and \GwinfMixture with the \oneparpeak and \twoparpeaks variants) from Fig.~\ref{fig:m1-ratio}, and average them to obtain $\bar{r}(m_1)$.
+For each feature, we identify the mass $m_1^*$ at which $|\bar{r}(m_1)|$ is largest within a broad mass range (we consider $m_1 \in [11,16]\,\Msun$, $m_1\in[16,23]\,\Msun$, $m_1\in[40,55]\,\Msun$, and $m_1\in[55,75]\,\Msun$).
+The resulting intervals do not depend on the choice of these ranges as long as they contain $m_1^*$.
+We then define each interval as the full width at half maximum of $|\bar{r}(m_1)|$ around $m_1^*$ (see Tab.~\ref{tab:rs-and-cs} for the interval boundaries).
 
 \begin{table}[t]
     \centering
     \small
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.0}
-    \newcommand{\statcell}[1]{%
-        \raisebox{\dimexpr\ht\strutbox-\height\relax}{%
-            \shortstack[l]{#1}}%
-    }
-    \begin{tabular}{@{}ll@{}}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lll@{}}
         \hline\hline
-        \textbf{Statistic} & \textbf{Description} \\
+        \textbf{Statistic} & \textbf{Definition} & \textbf{Description} \\
         \hline
         \noalign{\vskip 5pt}
-
-        \statcell{%
-            $\displaystyle r(m_1)\equiv
-            \ln\!\left[\frac{p(m_1)}{p_{\mathrm{LVK}}(m_1)}\right]$
-        }
-        &
-        \statcell{%
-            Log-ratio between a \\
-            \textsc{Mixture} distribution \\
-            and \Default \ac{BBH} \\
-            at $m_1$.
-        } \\
-        \noalign{\vskip 6pt}
-        \statcell{%
-            $R([a,b])\equiv \displaystyle \ln\!\left[
-            \frac{\int_a^b p(m_1)\,\mathrm{d}m_1}
-            {\int_a^b p_{\mathrm{LVK}}(m_1)\,\mathrm{d}m_1}
-            \right]$
-        }
-        &
-        \statcell{%
-            Compares the fraction \\
-            of binaries in $m_1\in[a,b]$ \\
-            in $p(m_1)$ with that in \\
-            $p_{\mathrm{LVK}}(m_1)$.
-        } \\
-        \noalign{\vskip 6pt}
-        \statcell{%
-            $C([a,b];[c,d])\equiv R([a,b])-R([c,d])$
-        }
-        &
-        \statcell{%
-            Contrast between \\
-            $p(m_1)$ and $p_{\mathrm{LVK}}(m_1)$ \\
-            between $m_1 \in[a,b]$ \\
-            and $m_1 \in[c,d]$.
-        } \\
+        $r(m_1)$
+        & $\displaystyle \ln\!\left[\frac{p(m_1)}{p_{\mathrm{LVK}}(m_1)}\right]$
+        & \parbox[c]{0.32\columnwidth}{\raggedright
+        Compares probability densities at $m_1$.} \\
+        \noalign{\vskip 8pt}
+        $R([a,b])$
+        & $\displaystyle \ln\!\left[\frac{\int_a^b p(m_1)\,\mathrm{d}m_1}
+        {\int_a^b p_{\mathrm{LVK}}(m_1)\,\mathrm{d}m_1}\right]$
+        & \parbox[c]{0.32\columnwidth}{\raggedright
+        Compares fractions of binaries within $m_1 \in[a,b]$.} \\
+        \noalign{\vskip 8pt}
+        $C([a,b];[c,d])$
+        & $R([a,b])-R([c,d])$
+        & \parbox[c]{0.32\columnwidth}{\raggedright
+        Compares the relative abundance of binaries between $m_1 \in [a,b]$ and $m_1 \in [c,d]$.} \\
         \noalign{\vskip 5pt}
         \hline\hline
     \end{tabular}
-    \caption{Statistics used to characterize the total primary-mass distribution. 
-    Positive $r, R$ indicate an excess relative to the \ac{GWTC-5} \Default{} model; negative values indicate a deficit.
-    A contrast $C>0$ indicates a larger relative fraction in $[a,b]$ compared with $[c,d]$ than in \Default \ac{BBH}. \sa{Very preliminary; improve caption and descriptions.}
-    }
+    \caption{Summary of the statistics used to compare the primary-mass distributions inferred with our mixture models, $p(m_1)$, and the \ac{GWTC-5} \Default \ac{BBH} model, $p_{\mathrm{LVK}}(m_1)$.
+    Positive (negative) values of $r$ indicate a higher (lower) probability density at $m_1$ than inferred with the \Default model, while positive (negative) values of $R$ indicate a larger (smaller) fraction of binaries in $m_1 \in [a,b]$.
+    A positive $C$ indicates a larger relative abundance of binaries in $m_1 \in [a,b]$ compared to $m_1 \in [c,d]$ than inferred with \Default \ac{BBH}.}
     \label{tab:stats-definitions}
 \end{table}
 
-Although $r(m_1)$ is consistent with zero across the entire mass range, our mixture models suggest a lower probability density than $p_{\mathrm{LVK}}(m_1)$ near \textcolor{red}{$13\,\Msun$} and \textcolor{red}{$45\,\Msun$}, and a higher probability density near \textcolor{red}{$20\,\Msun$} and \textcolor{red}{$60\,\Msun$}. 
-We find stronger support for these features with \twoparpeaks, which may reflect the greater flexibility of the continuum to recover additional structure when the $\sim30\,\Msun$ feature is modeled parametrically.
+\input{tables/rs-and-cs.tex}
 
-With \oneparpeak, we find hints of a more pronounced feature near $30\,\Msun$ than inferred with the \Default model.
-Both mixture models favor a lower probability density than $p_{\mathrm{LVK}}(m_1)$ between the $\sim20\,\Msun$ and $\sim30\,\Msun$ features, while near $35\,\Msun$ we find $r>0$ in \textcolor{red}{$58\%$} (\textcolor{red}{$72\%$}) of posterior draws.
-With \twoparpeaks, this probability decreases to \textcolor{red}{$22\%$} (\textcolor{red}{$44\%$}), suggesting that the inferred shape of the $\sim30\,\Msun$ feature is sensitive to our modeling choices. \sa{I think my discussion about the 30 Msun feature is affecting the flow of the paper. Should we discuss it here?}
+The first statistic, $R([a,b])$, compares the fraction of binaries in the mass interval $m_1\in[a,b]$ between our mixture models and the \Default model.
+A positive (negative) $R$ indicates a larger (smaller) fraction of binaries within this interval than inferred by $p_{\mathrm{LVK}}(m_1)$.
+We generally find weaker support for the residual features with \oneparpeak than with \twoparpeaks in all mass intervals.
+For brevity, we quote numerical values only for \twoparpeaks; the results for both variants are reported in Tab.~\ref{tab:rs-and-cs}.
 
-Since the locations and widths of the features in $r(m_1)$ may vary across posterior draws, we also compare the fractions of binaries inferred with our mixture models to those inferred with \Default \ac{BBH} within mass intervals $m_1\in[a,b]$.
-We use the ratio $R([a,b])$ (see Tab.~\ref{tab:stats-definitions}), which reduces the effect of small-scale fluctuations at specific values of $m_1$, particularly between \PixelPop bins, by integrating over $m_1 \in [a,b]$ (see App.~\ref{app:mass-intervals} for how the intervals are selected).
-A positive (negative) $R$ means there are more (fewer) binaries in our distribution than in the \Default model within $[a,b]$.
+In the $13\,\Msun$ interval, we find $R<0$ in \textcolor{red}{$88\%$} (\textcolor{red}{$90\%$}) of posterior draws.
+In contrast, in the $20\,\Msun$ interval, we find $R>0$ with a probability of \textcolor{red}{$86\%$} (\textcolor{red}{$95\%$}).
+We find similar behavior at higher masses:  in the $45\,\Msun$ interval, $R$ is negative in \textcolor{red}{$81\%$} (\textcolor{red}{$76\%$}) of posterior draws, while in the $60\,\Msun$ interval $R$ is positive in \textcolor{red}{$82\%$} (\textcolor{red}{$87\%$}). 
 
-We also evaluate how much the $m_1$ distribution changes between two neighboring mass ranges, $m_1\in[a,b]$ and $m_1\in[c,d]$, in our mixture models relative to the \Default \ac{BBH} model, using the contrast $C([a,b];[c,d])\equiv R[a,b]-R[c,d]$.
-We report the inferred values of $R$ and $C$ in our selected mass ranges and the corresponding posterior probabilities in Tab.~\ref{tab:rs-and-cs}.
-In what follows, we use these statistics to further characterize the excesses near $20\,\Msun$ and $60\,\Msun$ and their preceding deficits with respect to \ac{GWTC-5}.
+Both the $20\,\Msun$ and $60\,\Msun$ intervals, where we find hints of a larger fraction of binaries in our mixture models relative to the \Default model, are preceded by mass intervals (near $13\,\Msun$ and $45\,\Msun$, respectively) where we instead infer a smaller fraction.
+We therefore introduce our second statistic, the contrast $C([a,b];[c,d])\equiv R([a,b])-R([c,d])$, between two neighboring mass intervals, $m_1\in[a,b]$ and $m_1\in[c,d]$.
+While $R$ quantifies differences within individual intervals, $C$ compares how binaries are distributed between the two mass ranges with respect to $p_\mathrm{LVK}(m_1)$.
+We consider 
 
-For \textcolor{red}{$m_1 \in [17.2,21.4]\,\Msun$}, the probability of an excess relative to the \textsc{Default} model $P(R>0)$, is \textcolor{red}{$73\%$} (\textcolor{red}{$80\%$}) with \oneparpeak and \textcolor{red}{$86\%$} (\textcolor{red}{$95\%$}) with \twoparpeaks.
-Over \textcolor{red}{$m_1 \in [12.1,15.0]\,\Msun$} the probabilities of a deficit $P(R<0)$ are \textcolor{red}{$87\%$} (\textcolor{red}{$83\%$}) and \textcolor{red}{$88\%$} (\textcolor{red}{$90\%$}), respectively. 
+Over \textcolor{red}{$[a,b]=[17.2,21.4]\,\Msun$} and \textcolor{red}{$[c,d]=[12.1,15.0]\,\Msun$}, which surround the $20\,\Msun$ and $13\,\Msun$ features respectively, we find $C>0$ in \textcolor{red}{$94\%$} (\textcolor{red}{$97\%$}) of posterior draws.
+For both mixture models, we find stronger support for the residual features when we consider how $p(m_1)$ varies between the two intervals rather than within each interval individually.
+Across the mass range spanning both features, the \Default model is dominated by a power-law component that tends to predict a higher probability density near $13\,\Msun$ and a lower probability density near $20\,\Msun$ relative to our mixture models.
+\emph{Our results provide evidence for structure within \textcolor{red}{$m_1 \in [12.1, 21.4]\,\Msun$} that the power-law prescription of the \Default model cannot capture.}
 
- \begin{table*}[t]
-      \centering
-      \small
-      \setlength{\tabcolsep}{3pt}
-      \renewcommand{\arraystretch}{1.3}
-      \begin{tabular}{llcc@{\hspace{9pt}}cc@{\hspace{12pt}}cc@{\hspace{9pt}}cc}
-          \hline\hline
-          & & \multicolumn{4}{c}{\textbf{\oneparpeak}}
-            & \multicolumn{4}{c}{\textbf{\twoparpeaks}} \\
-          & & \multicolumn{2}{c}{
-                  \shortstack{\textsc{PixelPop}\\\textsc{Mixture}}}
-            & \multicolumn{2}{c}{
-                  \shortstack{\textsc{GWInferno}\\\textsc{Mixture}}}
-            & \multicolumn{2}{c}{
-                  \shortstack{\textsc{PixelPop}\\\textsc{Mixture}}}
-            & \multicolumn{2}{c}{
-                  \shortstack{\textsc{GWInferno}\\\textsc{Mixture}}} \\
-          
-          Condition & Mass interval(s) [$\Msun$]
-          & $R\,/C$ & $P$ & $R\,/C$ & $P$
-          & $R\,/C$ & $P$ & $R\,/C$ & $P$ \\
-          \hline
-          
-          %\multicolumn{10}{l}{Integrated log-ratios, $R$} \\[2pt]
+For \textcolor{red}{$[a,b]=[55.8,67.8]\,\Msun$} and \textcolor{red}{$[c,d]=[40.0,51.2]\,\Msun$}, surrounding $60\,\Msun$ and $45\,\Msun$, respectively, we find $C>0$ in \textcolor{red}{$90\%$} (\textcolor{red}{$92\%$}) of posterior draws.
+As at lower masses, these probabilities are higher than those of $R>0$ and $R<0$ in each mass range alone.
+\emph{Our results suggest that the primary-mass distribution above $\sim40\,\Msun$ exhibits additional structure beyond that captured by the steep power law of the \Default model.}
 
-        $R<0$ & $[12.1,15.0]$
-          & $-0.65^{+0.93}_{-1.04}$ & $87\%$ & $-0.70^{+1.10}_{-1.26}$ & $83\%$
-          & $-0.77^{+1.06}_{-1.17}$ & $88\%$ & $-1.14^{+1.39}_{-1.64}$ & $90\%$ \\
-                  
-          $R>0$ & $[17.2,21.4]$
-          & $0.22^{+0.58}_{-0.65}$ & $73\%$ & $0.34^{+0.61}_{-0.67}$ & $80\%$
-          & $0.42^{+0.63}_{-0.68}$ & $86\%$ & $0.69^{+0.76}_{-0.71}$ & $95\%$ \\
-          
-          $R<0$ & $[40.0,51.2]$
-          & $-0.32^{+0.62}_{-0.67}$ & $80\%$ & $-0.09^{+0.75}_{-0.77}$ & $57\%$
-          & $-0.34^{+0.64}_{-0.66}$ & $81\%$ & $-0.31^{+0.70}_{-0.73}$ & $76\%$ \\
-          
-          $R>0$ & $[55.8,67.8]$
-          & $0.07^{+0.82}_{-0.84}$ & $56\%$ & $0.13^{+0.91}_{-0.97}$ & $59\%$
-          & $0.51^{+0.89}_{-0.96}$ & $82\%$ & $0.64^{+0.97}_{-0.99}$ & $87\%$ \\[3pt]
-          
-          \hline
-          %\multicolumn{10}{l}{ Contrasts between neighboring mass intervals, $C$} \\[2pt]
-          
-          $C>0$ & $[17.2,21.4];\,[12.1,15.0]$
-          & $0.85^{+1.25}_{-1.06}$ & $90\%$ & $1.05^{+1.34}_{-1.30}$ & $90\%$
-          & $1.15^{+1.42}_{-1.20}$ & $94\%$ & $1.83^{+1.72}_{-1.57}$ & $97\%$ \\
-          
-          $C>0$ & $[55.8,67.8];\,[40.0,51.2]$
-          & $0.36^{+0.98}_{-0.88}$ & $74\%$ & $0.21^{+0.89}_{-0.85}$ & $66\%$
-          & $0.86^{+1.06}_{-1.15}$ & $90\%$ & $0.96^{+1.07}_{-1.15}$ & $92\%$ \\
-          \hline\hline
-      \end{tabular}
-          
-      \caption{$R$ and $C$. \sa{Values might change for final runs.} \sa{Add new line btwn Rs and Cs.}}
-      \label{tab:rs-and-cs}
-  \end{table*}
+\subsection{Nature and location of the \texorpdfstring{$20\,\Msun$}{20 solar mass} and \texorpdfstring{$60\,\Msun$}{60 solar mass} features}\label{sec:feature-loc}
 
+In the previous subsection, we compared our inferred distributions to the \Default model, both at individual masses and over selected mass intervals, and found support for residual structure not captured by the parametric description of $p_{\mathrm{LVK}}(m_1)$.
+However, these residual features do not necessarily correspond to peaks or dips in $p(m_1)$ itself.
+In this subsection, we quantify the support for local maxima and minima in $p(m_1)$ inferred with our two mixture models and constrain their locations.
 
-Considering the same intervals as above, with \textcolor{red}{$[a,b]=[17.2,21.4],\Msun$} and \textcolor{red}{$[c,d]=[12.1,15.0],\Msun$}, we calculate the contrast $C$ to evaluate how much our mixture models change between these mass ranges compared to \Default \ac{BBH} (see Tab.~\ref{tab:rs-and-cs} for our inferred values of $C$). 
-We find $C>0$ in \textcolor{red}{$90\%$} (\textcolor{red}{$90\%$}) of posterior draws with \oneparpeak and \textcolor{red}{$94\%$} (\textcolor{red}{$97\%$}) with \twoparpeaks.
-These probabilities are higher than those for either an excess ($P(R>0)$) or a deficit ($P(R<0)$) alone.
-Thus, the differences with respect to \Default \ac{BBH} become more apparent when we consider how the primary-mass distribution varies between two neighboring mass ranges, rather than how much it deviates from \Default \ac{BBH} in each mass range individually.
-Over \textcolor{red}{$m_1\in[12.1,21.4],\Msun$}, the \Default \ac{BBH} model is dominated by a power law, which tends to overestimate the probability density near $13\,\Msun$ and underestimate it near $20\,\Msun$ relative to our mixture models.
-Our results therefore suggest that a power law may not be sufficiently flexible to capture the structure in this mass region.
-
-We perform the same analysis for the excess near $60\,\Msun$ and the deficit near $45\,\Msun$.
-For \textcolor{red}{$m_1\in[55.8,67.8]\,\Msun$}, the probability of an excess relative to \Default \ac{BBH}, $P(R>0)$, increases from \textcolor{red}{$56\%$} (\textcolor{red}{$59\%$}) with \oneparpeak to \textcolor{red}{$82\%$} (\textcolor{red}{$87\%$}) with \twoparpeaks.
-Over \textcolor{red}{$m_1\in[40.0,51.2]\,\Msun$}, the probability of a deficit, $P(R<0)$, is \textcolor{red}{$80\%$} (\textcolor{red}{$57\%$}) and \textcolor{red}{$81\%$} (\textcolor{red}{$76\%$}), respectively.\sv{a lot of numbers in a few rows. It's quite intense}
-
-Calculating the contrast between the excess within \textcolor{red}{$m_1\in[55.8,67.8]\,\Msun$} and the deficit at \textcolor{red}{$m_1\in[40.0,51.2]\,\Msun$}, we find $C>0$ in \textcolor{red}{$74\%$} (\textcolor{red}{$66\%$}) of posterior draws with \oneparpeak and \textcolor{red}{$90\%$} (\textcolor{red}{$92\%$}) with \twoparpeaks. 
-With the latter, the differences relative to \Default \ac{BBH} again become more apparent when considering how the primary-mass distribution varies between the two mass ranges than when considering each mass range separately.
-Our results suggest that a single power law above the $\sim30\,\Msun$ peak may not be flexible enough to capture the structure of the primary-mass distribution at high masses.\sv{Consider making highlights in italic for ease of the readers. The text is quite dense and it's too easy to get lost in the numbers w/o fully digesting what they imply} \sa{Yes, I think it'd be useful to chat which numbers to keep/remove from the main text.}
-
-\subsection{Nature and location of the features}\label{sec:feature-loc}
-
-In the previous subsection, we identified mass ranges in which our inferred distributions suggest excesses and deficits relative to the \ac{GWTC-5} \Default \ac{BBH} model.
-However, an excess or deficit relative to $p_{\mathrm{LVK}}(m_1)$ does not necessarily correspond to a peak or dip in the primary-mass distribution. In this subsection, we quantify the support for local maxima and minima in $p(m_1)$ from both mixture models and constrain their locations.
-
-We calculate the derivative $\mathrm{d}\ln p(m_1)/\mathrm{d}\ln m_1$ for each posterior draw, motivated by the analysis of~\cite{Ng:2020qpk}.
-Since the locations of the features may vary across posterior draws, we search for changes in the sign of the derivative within mass intervals around a candidate peak or dip.\sv{How are the candidates selected?}
-When multiple sign changes occur within an interval, we select the maximum or minimum with the largest or smallest probability density, respectively.
+We calculate the derivative $\mathrm{d}\ln p(m_1)/\mathrm{d}\ln m_1$ for each posterior draw, motivated by the analysis of~\cite{Ng:2020qpk} (for details about our procedure and robustness checks, see App~\ref{app:derivatives}).
+Since the locations of the features may vary across posterior draws, we search for changes in the sign of the derivative within mass intervals around a candidate peak or dip.
 We then calculate the fraction of posterior draws where a minimum/maximum is identified within each mass interval and estimate the location of each feature using only these draws.
-We describe our procedure in App.~\ref{app:derivatives-feature-location}\sv{it seems like you basically have already described it here}, where we also show that our results are robust to the choice of $\epsilon$ and of the interval in $\ln m_1$ over which we estimate the derivative.
 
-Both mixture models recover a dip near $13\,\Msun$ and a peak near $20\,\Msun$ with both \oneparpeak and \twoparpeaks.
-These features are found in the vast majority of posterior draws, with consistent locations between the two variants.
+\emph{Both mixture models recover a dip near $13\,\Msun$ and a peak near $20\,\Msun$ with both \oneparpeak and \twoparpeaks.
+These features are found in the vast majority of posterior draws, with remarkably consistent locations between the two variants.}
 With \oneparpeak, \textcolor{red}{$92\%$} (\textcolor{red}{$91\%$}) of posterior draws exhibit a local minimum at \textcolor{red}{$13.8^{+2.8}_{-1.1}\,\Msun$} (\textcolor{red}{$13.4^{+2.0}_{-0.7}\,\Msun$}), and \textcolor{red}{$92\%$} (\textcolor{red}{$92\%$}) exhibit a local maximum at \textcolor{red}{$18.0^{+3.4}_{-3.1}\,\Msun$} (\textcolor{red}{$17.5^{+2.6}_{-2.3}\,\Msun$}).
 With \twoparpeaks, the dip and peak are found in \textcolor{red}{$95\%$} (\textcolor{red}{$98\%$}) and \textcolor{red}{$96\%$} (\textcolor{red}{$97\%$}) of posterior draws, respectively.
-We infer locations of \textcolor{red}{$13.9^{+2.8}_{-1.1}\,\Msun$} (\textcolor{red}{$13.7^{+1.6}_{-0.9}\,\Msun$}) for the dip and \textcolor{red}{$18.9^{+3.4}_{-3.4}\,\Msun$} (\textcolor{red}{$19.4^{+2.5}_{-2.6}\,\Msun$}) for the peak.\sv{This level of agreement is great, we should check at the end that this paragraph is not going to be missed by a reader}
-
-Consistent with Sec.~\ref{sec:comparison-gwtc5}, we find that the nature of the structure near $30\,\Msun$ is sensitive to our modeling choices.
-With \oneparpeak, we identify a dip near $25\,\Msun$ and a peak near $30\,\Msun$ in \textcolor{red}{$95\%$} (\textcolor{red}{$97\%$}) and \textcolor{red}{$92\%$} (\textcolor{red}{$97\%$}) of posterior draws, respectively.
-We infer locations of \textcolor{red}{$25.6^{+4.6}_{-4.4}\,\Msun$} (\textcolor{red}{$25.1^{+3.5}_{-3.0}\,\Msun$}) for the dip and \textcolor{red}{$32.5^{+2.3}_{-5.4}\,\Msun$} (\textcolor{red}{$32.5^{+2.2}_{-3.4}\,\Msun$}) for the peak.
-With \twoparpeaks, these fractions decrease to \textcolor{red}{$58\%$} (\textcolor{red}{$65\%$}) and \textcolor{red}{$52\%$} (\textcolor{red}{$64\%$}), respectively.\sv{I don't understand why we write this. With the 2 parametric peaks it's obvious that the significance of a 30M feature in the continuum will go down. Right?} \sa{This is the derivative of the whole distribution, not only of the continuum}
+We infer locations of \textcolor{red}{$13.9^{+2.8}_{-1.1}\,\Msun$} (\textcolor{red}{$13.7^{+1.6}_{-0.9}\,\Msun$}) for the dip and \textcolor{red}{$18.9^{+3.4}_{-3.4}\,\Msun$} (\textcolor{red}{$19.4^{+2.5}_{-2.6}\,\Msun$}) for the peak. \sa{See Salvo's comment: maybe emphasize with a table?}%\sv{This level of agreement is great, we should check at the end that this paragraph is not going to be missed by a reader} \sa{Maybe we can just quote the results for \twoparpeaks and then say that from \oneparpeak the results change by at most 1 Msun, see the table with all locations.}
 
 At higher masses, we identify a local maximum near $60\,\Msun$ in only \textcolor{red}{$26\%$} (\textcolor{red}{$6\%$}) of posterior draws with \oneparpeak.
-With \twoparpeaks, where the continuum recovers a more pronounced feature, these fractions increase to \textcolor{red}{$50\%$} (\textcolor{red}{$46\%$}).
-Among the \twoparpeaks posterior draws that exhibit a local maximum, we infer a peak location of \textcolor{red}{$57.6^{+5.2}_{-4.2}\,\Msun$} (\textcolor{red}{$58.1^{+5.6}_{-4.6}\,\Msun$}).
-Thus, despite the evidence for additional structure relative to \Default \ac{BBH} (as we found in Sec.~\ref{sec:comparison-gwtc5}), particularly with \twoparpeaks, the nature of the feature near $60\,\Msun$ remains uncertain.
-
-\sa{Note to Salvo: I realized that the peaks/dips (especially at 13/20 Msun might be more significant than what I initially thought (see the note I put at the beginning of App.~\ref{app:derivatives}. }
+With \twoparpeaks, where the continuum reveals a more pronounced feature, these fractions increase to \textcolor{red}{$50\%$} (\textcolor{red}{$46\%$}). \emph{Among the \twoparpeaks posterior draws that exhibit a local maximum, we again infer remarkably consistent peak locations with our two mixture models:} \textcolor{red}{$57.6^{+5.2}_{-4.2}\,\Msun$} (\textcolor{red}{$58.1^{+5.6}_{-4.6}\,\Msun$}).
+Thus, despite the evidence for additional structure relative to \Default \ac{BBH} (Sec.~\ref{sec:comparison-gwtc5}), particularly with \twoparpeaks, the nature of the feature near $60\,\Msun$ remains uncertain.
 
 \section{Discussion}
+
+Our results are consistent with a global peak at \(10\,\Msun\)~\citep{Tiwari:2020otp,Edelman:2021zkw,LIGOScientific:2026ctl} and a peak or feature at \(30\,\Msun\) (see App.~\ref{app:30-Msun}), whose proposed formation channels have been extensively studied in the literature (in the \(10\,\Msun\) regime, see e.g.~\cite{Belczynski:2017gds,Giacobbo:2018etu,Wiktorowicz:2019dil}
+%
+and in the \(30\,\Msun\) regime, see e.g.~\cite{Mandel:2015qlu,Marchant:2016wow,2020A&A...641A..86H,Sharpe:2024jpr,Antonini:2022vib,Rodriguez:2018pss,Mapelli:2021gyv}).
+%
+In this section, we focus on the astrophysical interpretations of the \(20\,\Msun\) and \(60\,\Msun\) features present in our inferred distributions.
 
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{plots/q-chieff-ppd.pdf}
-\caption{Inferred mass ratio distributions (left) and effective spin distributions (right) for \oneparpeak (top) and \twoparpeaks (bottom) variants of \PPMixture (solid) and \GwinfMixture (dashed), for the continuum (purple), \(10\,\Msun\) (blue), and \(30\,\Msun\) (orange) components. The effective spin distributions of \GwinfMixture shown are sampled from the inferred spin component distributions. The component spin distributions of \GwinfMixture set a prior on the smoothing scale, resulting in broader effective spin distributions than the strongly modeled effective spin distributions of \PPMixture. \sa{To Do: Make the legend the same as Fig. 1.}
+\caption{Inferred effective spin (top) and mass ratio distributions (bottom) for the \oneparpeak (left) and \twoparpeaks (right) variants of \PPMixture (solid) and \GwinfMixture (dashed). 
+The effective spin distributions of \GwinfMixture shown are sampled from the inferred spin component distributions. 
+The component spin distributions of \GwinfMixture set a prior on the smoothing scale, resulting in broader effective spin distributions than the strongly modeled effective spin distributions used in \PPMixture.
 }
 \label{fig:q-chieff-ppd}
 \end{figure*}
 
-The variants of our agnostic models suggest excesses from the \ac{GWTC-5} \Default \ac{BBH} model. These features, in addition to their corresponding mass ratio and effective spin distributions shown in Figure~\ref{fig:q-chieff-ppd}, hint at contributions from different formation channels to the BBH population.
-\ij{Besides comfirming those found in TC-5... have been extensively studied... cite papers... here we focus on the interpretations of the other features.}
-
+The variants of our agnostic models suggest excesses from the \ac{GWTC-5} \Default \ac{BBH} model. 
+These features, in addition to their corresponding mass ratio and effective spin distributions shown in Figure~\ref{fig:q-chieff-ppd}, hint at contributions from different formation channels to the BBH population.
 In the continuum of \oneparpeak, the mass ratio distribution is consistent with a peak at \(q\sim1\), and the effective spin distribution is broader than that of the \(10\,\Msun\) component.
 In the continuum of \twoparpeaks, the mass ratio distribution does not have a strong preference for equal masses, and the effective spin distribution is broader than that of both the \(10\,\Msun\) and \(30\,\Msun\) components.
-% \ij{Discuss briefly why the dists. don't line up exactly: \PPMixture strongly models in ratio and effective, whereas \GwinfMixture does not.
-% Result of priors: GWInferno pushes on the priors to be able to reproduce a faster fall off.
-% Plot alongside LVK to see how they compare, but probably do not include as another line in figure.}
-As the continuum of \twoparpeaks captures the features near \(20\,\Msun\) and \(60\,\Msun\), the primary mass, mass ratio, and effective spin distributions are consistent with predictions from hierarchical mergers~\citep{Gerosa:2017kvu,Gerosa:2021mno,Rodriguez:2019huv,Tong:2025wpz,Antonini:2025ilj}.
-Phenomenologically motivated mixture models that are consistent with hierarchical merger signatures have suggested a subpopulation of such events~\citep{Tong:2025xir,Farah:2026jlc,Plunkett:2026pxt}, 
-which may also be responsible for the \(q-\chieff\) correlation~\citep{Callister:2021fpo,Adamcewicz:2022hce,Adamcewicz:2023mov,Heinzel:2023hlb,Heinzel:2024hva,Vijaykumar:2026zjy}, though studies have suggested the contribution of channels other than hierarchical mergers in this regime~\citep{Ray:2026qer,Ray:2025xti}.
+% \ij{Result of priors: GWInferno pushes on the priors to be able to reproduce a faster fall off in chieff.}
 
-We find tentative evidence of a deficit in the \red{\([12.1,15.0]\,\Msun\)} regime relative to \red{\([17.2, 21.4]\,\Msun\)} (Sec~\ref{sec:comparison-gwtc5}), consistent with other studies that find a transition or peak near \(15\,\Msun\)~\citep{Flanagan:2026btu,Plunkett:2026pxt}.
-Studies that attribute the \(10\,\Msun\) peak to a subpopulation of failed supernovae~\citep{Disberg:2023gel}, or to a subpopulation of progenitors whose core compactness affect remnant masses~\citep{Schneider:2023mxe} also suggest a deficit past the \(10\,\Msun\) peak, where mergers that populate past this gap may originate from hierarchical mergers~\citep{Legred:2026oiz,Galaudage:2024meo,Galaudage:2026opk}.
+As the continuum of \twoparpeaks captures the features near \(20\,\Msun\) and \(60\,\Msun\), the primary mass, mass ratio, and effective spin distributions are consistent with predictions from hierarchical mergers~\citep{Gerosa:2017kvu,Gerosa:2021mno,Rodriguez:2019huv,Tong:2025wpz,Antonini:2025ilj}.
+%
+Phenomenologically motivated mixture models that are consistent with hierarchical merger signatures have suggested a subpopulation of such events~\citep{Tong:2025xir,Farah:2026jlc,Plunkett:2026pxt},
+which may also be responsible for the \(q-\chieff\) correlation~\citep{Callister:2021fpo,Adamcewicz:2022hce,Adamcewicz:2023mov,Heinzel:2023hlb,Heinzel:2024hva,Vijaykumar:2026zjy}.
+Other studies have suggested contributions from other channels in addition to hierarchical mergers in the \(20\,\Msun\) regime~\citep{Ray:2026qer,Ray:2025xti}, where active galactic nuclei and nuclear clusters form BBHs via migration traps and mass segregation~\citep{Tagawa:2020dxe,McKernan:2024kpr,Cook:2024ajp}, and super-Eddington accretion~\citep{vanSon:2020zbk} and mass ratio reversal processes~\citep{Olejak:2024qxr} preferentially produce unequal BBH masses.
+%
+
+We find tentative evidence of a deficit in the \(13\,\Msun\) regime relative to \(20\,\Msun\) (Sec~\ref{sec:comparison-gwtc5}), consistent with other studies that find a transition or peak near \(15\,\Msun\)~\citep{Flanagan:2026btu,Plunkett:2026pxt}.
+Studies that attribute the \(10\,\Msun\) peak to a subpopulation of failed supernovae~\citep{Disberg:2023gel}, or to a subpopulation of progenitors whose core compactness is dependent on envelope removal of binary stripped stars ~\citep{Schneider:2023mxe} also suggest a deficit past the \(10\,\Msun\) peak, where mergers that populate past this gap may originate from hierarchical mergers~\citep{Legred:2026oiz,Galaudage:2024meo,Galaudage:2026opk}.
+%
 
 The excess near \(60\,\Msun\) is suggestive of a plateau-like feature rather than a peak (Sec.~\ref{sec:feature-loc}). 
-Paired with a deficit near \(45\,\Msun\) (Sec.~\ref{sec:comparison-gwtc5}), this plateau-like feature is consistent with the predicted lower edge of the (pulsational) \ac{PISN} mass gap near \(45\,\Msun\)~\citep{Woosley:2016hmi,Spera:2017fyx,Woosley:2021xba,Olejak:2022zee,Antonini:2022vib} and a contribution from cluster hierarchical mergers that populate past the (pulsational) \ac{PISN} mass gap~\citep{Antonini:2024het}. % cite more at the end?
+Paired with a deficit near \(45\,\Msun\) (Sec.~\ref{sec:comparison-gwtc5}), this plateau-like feature is consistent with the predicted lower edge of the (pulsational) \ac{PISN} mass gap near \(45\,\Msun\)~\citep{Woosley:2016hmi,Spera:2017fyx,Woosley:2021xba,Olejak:2022zee,Antonini:2022vib} and a contribution from cluster hierarchical mergers that populate past the (pulsational) \ac{PISN} mass gap~\citep{Antonini:2024het}.
+%
 
-The \(10\,\Msun\) component is consistent with isolated binary formation, where progenitors preferentially pair near equal masses~\citep{Belczynski:2017gds,Giacobbo:2018etu,Wiktorowicz:2019dil}, though estimates of BBH merger rates are varied across a swath of population synthesis studies~\citep{Broekgaarden:2026bzj}.
-
-Evidence for a feature or a peak in the \(30\,\Msun\) component is reduced when modeling the primary mass distribution in \oneparpeak to \twoparpeaks, as discussed in Sec.~\ref{sec:comparison-gwtc5}.
-% shown in the top panel of Fig~\ref{fig:m1-ratio} where the excess relative to the GWTC-5.0 \Default BBH  is reduced in this regime.
-The presence of a peak near \(30\,\Msun\) has consistently been shown to be sensitive to modeling assumptions across many studies, whether from the choice of pairing function~\citep{Farah:2023swu,Roy:2025ktr} or mixture model~\citep{Banagiri:2025dmy,Li:2024jzi,Li:2023yyt,Sridhar:2025kvi,Guttman:2026cnv,Ray:2026uur,Hussain:2026mxk}.
-\ij{Also mention TC-4 and TC-5! Move to appendix.}
-The reduced evidence for a peak in the \twoparpeaks may also be a consequence of likelihood precision~\citep{Talbot:2023pex}, a result of a finite catalog size~\citep{Corelli:2026thw}, or a consequence of the curse of dimensionality when an additional component in the mixture model is added.
-\ij{Mention uncertainty in } \sa{IJ: cite Vitale in prep.}
-% astro formation channels have yet to be mentioned here!
-% CHEs,
-
-\ij{Some features sensitive to modeling, continued observations -> larger catalog to better constrain said features/need more observations to determine the significance of these features and better characterize their shapes... Despite different model assumptions, many features consistent between the models, suggesting that such features may be independent of model choice... Model misspecification with choice of primary mass in \(30\,\Msun\) component... growing evidence for a subpopulation consistent with hierarchical mergers...a better $p(m_1)$ model going forward?}
+Although the assumptions underlying the data-driven \PixelPop and \Gwinferno models are substantially different, we find strong agreement between our inferred primary mass distributions across the majority of the mass regime considered.
+We recover the global peak at \(10\,\Msun\) and a peak or knee near \(30\,\Msun\).
+We find a nonzero fraction of \ac{BBH}s contributing to a subpopulation in the \(20\,\Msun\) and \(60\,\Msun\) regimes that does not have a strong preference for equal masses and exhibits a broad effective spin distribution.
+As we do not enforce the primary mass distribution of this subpopulation to follow a strongly parametrized model, we find additional structure that deviates from the \ac{GWTC-5} \Default \ac{BBH} primary mass distribution, where the \(20\,\Msun\) and \(60\,\Msun\) regimes are preceded by dips near \(13\,\Msun\) and \(45\,\Msun\) respectively.
+These point to a growing body of evidence for a subpopulation consistent with hierarchical mergers, though other formation scenarios may also populate these regimes.
+The presence of features near \(30\,\Msun\) and \(60\,\Msun\) are sensitive to modeling assumptions across both models presented in this work, which suggests that a more careful model prescription that resolves this behavior is needed, and that contributions from multiple formation channels to the primary mass distribution in these regimes may also be responsible for this behavior.
+With larger catalog sizes released by the LVK and data-driven approaches to describe the primary mass distribution of the binary black hole population, we expect to further constrain and better characterize the shapes and significance of these features.
 
 \section*{Acknowledgements}
 \begin{acknowledgments}
 \textcolor{red}{We thank friends for discussions.} \textcolor{red}{Make sure we refer to Tom's and Jack's papers.}
+%
+We thank Matt Mould for insightful discussions and the review of models used by GWInferno.
 %
 S.A.-L. is supported by the Andrei Sakharov Physics Fellowship Fund at MIT. 
 %
@@ -420,59 +360,131 @@ This research has made use of data or software obtained from the Gravitational W
 and is based upon work supported by NSF's LIGO Laboratory, which is a major facility fully funded by the National Science Foundation.
 \end{acknowledgments}
 
+\clearpage
+
 \appendix 
 
 
 \section{Model details}\label{app:model-details}
-\sa{Ordering requires some work! Will try to do either Sat/Sun.}
 
-For events in \acs{GWTC-3} and earlier catalogs, we use posterior samples generated with the \textsc{IMRPhenomXPHM} waveform model~\citep{Pratten:2020ceb}.
-For events in \acs{GWTC-4} and \acs{GWTC-5}, we use \textsc{NRSur7dq4} samples when available and \textsc{IMRPhenomXPHM-SpinTaylor} samples otherwise.
-Although our waveform choices differ slightly from those of~\citet{LIGOScientific:2026wfs}, they increase the number of posterior samples per event from \textcolor{red}{1993} to 6913, reducing the parameter-estimation contribution to the log-likelihood variance.
+In this \emph{Letter}, we consider two mixture models that combine parametric and agnostic components to infer the \ac{BBH} primary-mass distribution: \PPMixture~\citep{Alvarez-Lopez:inprep}, which uses \PixelPop~\citep{Heinzel:2024hva} to describe the flexible continuum, and \GwinfMixture~\citep{Edelman:2021zkw,Edelman:2022ydv,Godfrey:2023oxb}, which instead uses B-splines.
+For each mixture model, we consider two variants: \oneparpeak, where we model only the global peak of the primary-mass distribution near $10\,\Msun$ parametrically, and \twoparpeaks, where we also model the $\sim30\,\Msun$ feature parametrically.
+In both variants, we consider separate mass-ratio and spin distributions for each component, while all components share a common redshift evolution.
 
-We account for selection effects by computing sensitivity estimates for \acs{BBH} systems over O1--O4b via a simulation campaign~\citep{Essick:2025zed,ligo_scientific_collaboration_2026_19500052}.
-We evaluate the population likelihood using Monte Carlo integration and limit the variance of the log-likelihood estimate to be less than one during inference~\citep{Tiwari:2017ndi,Essick:2022ojx,Talbot:2023pex,Heinzel:2025ogf}.
+\input{tables/peak-priors.tex}
 
-\begin{itemize}
-    \item Describe \PixelPop: normalized version, ICAR prior, uniform mixing fraction, marginalized over sigma, etc.
-    \item Describe parametric models and priors, etc. Particularly for \gtwou, it's flexible enough.
-\end{itemize}
+While the philosophy behind the two mixture models is similar, their modeling assumptions and implementations differ substantially.
+For the parametric peaks in the primary-mass distribution, \PPMixture uses Gaussians in $m_1$ and \GwinfMixture uses Gaussians in $\ln m_1$, with different priors on their parameters (see Tab.~\ref{tab:peak-parameters}).
+The descriptions of the other source parameters also differ: \PPMixture uses parametric models for mass ratio, effective spin, and redshift, whereas \GwinfMixture uses B-splines for mass ratio and the component spins, and a modulated power law for the redshift evolution.
+We describe the modeling choices adopted for each mixture model in detail below.
 
-For \PPMixture, we model the $m_1$ continuum with \PixelPop and its mass ratio ($q$) and effective spin (\chieff) distributions parametrically.
-The full \PPMixture model is given by
+\subsection{The \PPMixture model}
+
+For \PPMixture, we write the joint distribution of primary mass, mass ratio, and effective spin as
 
 \begin{widetext}
 \begin{equation}\label{eq:pp-mixture}
-  p_{\rm mix}^{\rm PP}(m_1,q,\chieff) =
-  \xi_c\,p_{\rm PP}(m_1)\,
-  p_{\rm c}(q\,|\,m_1)\,p_{\rm c}(\chieff) +
-  (1-\xi_c)\sum_{i=1}^{N_{\rm p}}
-  \lambda_i\,p_{{\rm peak},i}(m_1)\,p_{i}(q\,|\,m_1)\,p_{i}(\chieff),
+  p_{\mathrm{mix}}^{\mathrm{PP}}(m_1,q,\chieff) =
+  \xi_c\,p_{\mathrm{PP}}(m_1)\,
+  p_{\mathrm{c}}(q\,|\,m_1)\,p_{\mathrm{c}}(\chieff) +
+  (1-\xi_c)\sum_{i=1}^{N_{\mathrm{p}}}
+  \lambda_i\,p_{{\mathrm{peak}},i}(m_1)\,p_{i}(q\,|\,m_1)\,p_{i}(\chieff),
 \end{equation}
 \end{widetext}
 
-where $\xi_c$ is the fraction of binaries in the \PixelPop component and $\lambda_i$ are the relative weights of the $N_{\rm p}$ parametric peaks, with $\sum_i \lambda_i = 1$.
+where $\xi_c$ is the fraction of binaries in the \PixelPop component and $\lambda_i$ are the relative weights of the $N_{\mathrm{p}}$ parametric peaks, with $\sum_i \lambda_i = 1$.
 For \oneparpeak, $N_{\rm p}=1$ and $\lambda_1=1$; for \twoparpeaks, $N_{\rm p}=2$.
 
-To model each peak, we use a Gaussian in $m_1$.
-We restrict the means of the $10\,\Msun$ and $30\,\Msun$ peaks to $[8, 12]\,\Msun$ and $[25, 40]\,\Msun$, respectively, to avoid degeneracies between the peaks.
-The effective spin and mass ratio distribution of each peak are also Gaussian, with $q$ truncated to $m_2 \geq 3\,\Msun$.
+We describe the primary-mass continuum using one-dimensional \PixelPop with 1000 bins uniformly spaced in $\ln m_1$ over $m_1\in[3,300]\,\Msun$.
+As in~\citet{Alvarez-Lopez:2026ymo}, we use a modified implementation of \PixelPop that infers a normalized probability density rather than the merger rate in each bin (see~\cite{Alvarez-Lopez:inprep}), which allows us to mix the \PixelPop component with normalized parametric components.
+We separately infer the overall merger-rate scale.
+We take the \ac{ICAR} limit to improve computational efficiency~\citep{Alvarez-Lopez:2025ltt,LIGOScientific:2026ctl} and, following~\citet{Wolfe:2026dcq}, marginalize over the coupling parameter between bins, $\ln\sigma$, which controls the smoothness of the field.
 
-To model the continuum, we use a one-dimensional \PixelPop field with 1000 bins uniform in $\ln m_1$ over $[3,300]\,\Msun$.
-We use a mass-independent \gtwou model for the effective spin (see~\cite{Alvarez-Lopez:2026ymo}), which consists of a mixture of a Gaussian bulk and two half-uniform components on either side of $\chieff = 0$.
-This model allows for structure beyond a single Gaussian, providing flexibility to describe the combined spin distribution of the $30\,\Msun$ feature alone (in \twoparpeaks) and when modeled with the rest of the continuum (in \oneparpeak).
-In \twoparpeaks, we use a Gaussian for the mass ratio distribution.
-In \oneparpeak, we use a mixture of two Gaussians, since the continuum also includes the $30\,\Msun$ feature, whose mass ratios may differ from those of the rest of the continuum.
-In both cases, we apply the same $m_2$ truncation as for the $q$ distributions of the peaks.
+We describe each parametric peak, $p_{{\mathrm{peak}},i}(m_1)$, with a Gaussian in $m_1$.
+To avoid degeneracies between the peaks, we restrict the means of the $10\,\Msun$ and $30\,\Msun$ components to $[8,12]\,\Msun$ and $[25,40]\,\Msun$, respectively.
+The priors on the parameters of the primary-mass peaks and the mixing fractions are given in Tab.~\ref{tab:peak-parameters}.
+
+Each component of the \PPMixture model has its own effective-spin and mass-ratio distributions.
+For each parametric peak, we model $p_i(q|m_1)$ with a Gaussian.
+For the \PixelPop continuum, $p_c(q|m_1)$, we use a Gaussian mass-ratio distribution in the \twoparpeaks variant and a mixture of two Gaussians in \oneparpeak.
+The latter allows for potential differences between the mass-ratio distribution of binaries near $30\,\Msun$ and that of the rest of the continuum.
+We truncate all mass-ratio distributions such that $m_2 \geq 3\,\Msun$.
+
+We model the effective-spin distributions of the parametric peaks, $p_i(\chieff)$, with Gaussians.
+For the continuum, $p_c(\chieff)$, we use a mass-independent \gtwou model, which consists of a Gaussian bulk and two half-uniform components on either side of $\chieff=0$.
+We use the Gaussian component to describe the bulk of the $\chieff$ distribution, while allowing for additional, potentially asymmetric structure with the two half-uniform components~\citep{Alvarez-Lopez:2026ymo,Flanagan:2026btu}.
+We restrict the priors on the mean and width of the Gaussian to avoid degeneracies with the uniform components.
+The priors on the parameters of the mass-ratio and effective-spin distributions, for both the parametric peaks and the \PixelPop component, are given in Tab.~\ref{tab:pp-q-spin-priors}.
 
 We infer the \ac{BBH} merger rate $\mathcal{R}(m_1,q,\chieff;z)
 = R_0\,(1+z)^\kappa\, p_{\rm mix}^{\rm PP}(m_1,q,\chieff)$, where the redshift distribution evolves as a powerlaw with index $\kappa$~\citep{Fishbach:2018edt} and $R_0$ is the overall merger-rate scale.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lll}
+\hline\hline
+\multicolumn{1}{c}{\textbf{Symbol}} &
+\multicolumn{1}{c}{\textbf{Description}} &
+\multicolumn{1}{c}{\textbf{Prior}} \\
+\hline
+\multicolumn{3}{c}{\textbf{Parametric peaks: $q$ and $\chieff$ parameters}} \\
+\hline
+$\mu_{q,i}$ & Location of $q$ Gaussian & $\mathcal{U}(0,1)$ \\
+$\sigma_{q,i}$ & Width of $q$ Gaussian & $\mathcal{U}(0.01,1)$ \\
+$\mu_{\chi_{\rm eff},i}$ & Location of $\chieff$ Gaussian & $\mathcal{U}(-1,1)$ \\
+$\sigma_{\chi_{\rm eff},i}$ & Width of $\chieff$ Gaussian & $\mathcal{U}(0.005,1)$ \\
+\hline
+\multicolumn{3}{c}{\textbf{\PixelPop component: $\chieff$ parameters}} \\
+\hline
+$\mu_{\chi_{\rm eff}}$ & Location of Gaussian & $\mathcal{U}(-0.2,0.2)$ \\
+$\sigma_{\chi_{\rm eff}}$ & Width of Gaussian & $\mathcal{U}(0.005,0.15)$ \\
+$\epsilon_{\chi_{\rm eff}}$ & Skewness of Gaussian & $\mathcal{U}(-1,1)$ \\
+$\chi_{\rm eff}^{\max}$ & Right edge of positive uniform & $\mathcal{U}(0.05,1)$ \\
+$\chi_{\rm eff}^{\min}$ & Left edge of negative uniform & $\mathcal{U}(-1,-0.05)$ \\
+$\xi_G$ & Gaussian fraction & $\mathcal{U}(0,1)$ \\
+$\xi_U^+$ & Positive uniform fraction & $\mathcal{U}(0,1)$ \\
+\hline
+\noalign{\vskip 3pt}
+\multicolumn{3}{c}{\shortstack{
+    \textbf{\PixelPop component: $q$ parameters} \\
+    \textbf{(\oneparpeak)}
+}} \\
+\hline
+$\mu_{q,a}$ & Location of first Gaussian & $\mathcal{U}(0,1)$ \\
+$\Delta\mu_q$ & Separation of locations & $\mathcal{U}(0,1)$ \\
+$\sigma_{q,a}$ & Width of first Gaussian & $\mathcal{U}(0.01,1)$ \\
+$\sigma_{q,b}$ & Width of second Gaussian & $\mathcal{U}(0.01,1)$ \\
+$\xi_q$ & First Gaussian fraction & $\mathcal{U}(0,1)$ \\
+\hline
+\noalign{\vskip 3pt}
+\multicolumn{3}{c}{\shortstack{
+    \textbf{\PixelPop component: $q$ parameters} \\
+    \textbf{(\twoparpeaks)}
+}} \\
+\hline
+$\mu_{q,c}$ & Location of Gaussian & $\mathcal{U}(0,1)$ \\
+$\sigma_{q,c}$ & Width of Gaussian & $\mathcal{U}(0.01,1)$ \\
+\hline\hline
+\end{tabular}
+\caption{Priors on the parameters of the mass-ratio and
+effective-spin distributions of \PPMixture.
+Each parametric peak has its own set of parameters,
+with $i=1$ for \oneparpeak and $i=1,2$ for \twoparpeaks.
+The effective-spin prescription for the \PixelPop continuum is
+the same in both variants. 
+For the mass-ratio distribution of the continuum in
+\oneparpeak, the location of the second Gaussian is
+given by $\mu_{q,b}=\mu_{q,a}+\Delta\mu_q$.}
+\label{tab:pp-q-spin-priors}
+\end{table}
+
+\subsection{The \GwinfMixture model}
 
 The full \GwinfMixture model is given by
 \begin{widetext}
 \begin{equation}\label{eq:bspline-mixture}
 \begin{aligned}
-    p_\mathrm{mix}^\mathrm{BS}(z,m_1,q,a_1,a_2,\cos\theta_1,\cos\theta_2)&=p(z)\left[\xi_cp_c(m_1)p_c(q|m_1)p_c(a_1)p_c(a_2)p_c(\cos\theta_1)p_c(\cos\theta_2)\vphantom{\sum_{i=1}^{N_p}}\right. \\
+    p_\mathrm{mix}^\mathrm{GWI}(z,m_1,q,a_1,a_2,\cos\theta_1,\cos\theta_2)&=p(z)\left[\xi_cp_c(m_1)p_c(q|m_1)p_c(a_1)p_c(a_2)p_c(\cos\theta_1)p_c(\cos\theta_2)\vphantom{\sum_{i=1}^{N_p}}\right. \\
     &\left.+\sum_{i=1}^{N_p}\xi_ip_{\mathrm{peak},i}(m_1)p_i(q|m_1)p_i(a_1)p_i(a_2)p_i(\cos\theta_1)p_i(\cos\theta_2)\right],
 \end{aligned}
 \end{equation}
@@ -490,43 +502,65 @@ p(z)=\frac{dV_c}{dz}(1+z)^{\kappa-1}\exp\mathcal{B}(z),
 \]
 where \(dV_c\) denotes the differential co-moving volume and \(\mathcal{B}(z)\) denotes a B-spline.
 
-\input{tables/peak-priors.tex}
 The priors on the parametric peaks are given in Table~\ref{tab:peak-parameters}.
 
-\section{Defining the mass intervals when comparing to GWTC-5.0}\label{app:mass-intervals}
+\section{The \texorpdfstring{$30\,\mathrm{M}_\odot$}{30 solar-mass} feature of the primary-mass distribution}\label{app:30-Msun}
 
-\sa{To Do: Sunday}
+\sa{We can start by saying something about that it looks different in the PPD, and perhaps say that the second Gaussian is very broad, peaking at this value but with this sigma.}
 
-To select these mass intervals, we take the median $r(m_1)$ curve of each of our four analyses (\PPMixture and \GwinfMixture with the \oneparpeak and \twoparpeaks variants) and average them to obtain $\bar{r}(m_1)$.
-For each excess (deficit), we define an interval covering the masses around the maximum (minimum) where $|\bar{r}(m_1)|$ is at least half its value at the extremum, i.e., its full width at half maximum.
+With \oneparpeak, we find hints of a more pronounced feature near $30\,\Msun$ than inferred with the \Default model.
+Both mixture models favor a lower probability density than $p_{\mathrm{LVK}}(m_1)$ between the $\sim20\,\Msun$ and $\sim30\,\Msun$ features, while near $35\,\Msun$ we find $r>0$ in \textcolor{red}{$58\%$} (\textcolor{red}{$72\%$}) of posterior draws.
+With \twoparpeaks, this probability decreases to \textcolor{red}{$22\%$} (\textcolor{red}{$44\%$}), suggesting that the inferred shape of the $\sim30\,\Msun$ feature is sensitive to our modeling choices.
 
-\section{Draws that are too close to the GWTC-5.0 baseline (aka the epsilon test)}
+\sa{This is from the derivatives test:}
+Consistent with Sec.~\ref{sec:comparison-gwtc5}, we find that the nature of the structure near $30\,\Msun$ is sensitive to our modeling choices.
+With \oneparpeak, we identify a dip near $25\,\Msun$ and a peak near $30\,\Msun$ in \textcolor{red}{$95\%$} (\textcolor{red}{$97\%$}) and \textcolor{red}{$92\%$} (\textcolor{red}{$97\%$}) of posterior draws, respectively.
+We infer locations of \textcolor{red}{$25.6^{+4.6}_{-4.4}\,\Msun$} (\textcolor{red}{$25.1^{+3.5}_{-3.0}\,\Msun$}) for the dip and \textcolor{red}{$32.5^{+2.3}_{-5.4}\,\Msun$} (\textcolor{red}{$32.5^{+2.2}_{-3.4}\,\Msun$}) for the peak.
+With \twoparpeaks, these fractions decrease to \textcolor{red}{$58\%$} (\textcolor{red}{$65\%$}) and \textcolor{red}{$52\%$} (\textcolor{red}{$64\%$}), respectively.\sv{I don't understand why we write this. With the 2 parametric peaks it's obvious that the significance of a 30M feature in the continuum will go down. Right?} \sa{This is the derivative of the whole distribution, not only of the continuum}
 
-We need an appendix comparing the values of $\epsilon$ for $R$ and $C$.
+Evidence for a feature or a peak in the \(30\,\Msun\) component is reduced when modeling the primary mass distribution in \oneparpeak to \twoparpeaks (Sec.~\ref{sec:comparison-gwtc5}).
+The presence of a peak near \(30\,\Msun\) has consistently been shown to be sensitive to modeling assumptions across many studies, whether from the choice of pairing function~\citep{Farah:2023swu,Roy:2025ktr} or mixture model~\citep{Banagiri:2025dmy,Li:2024jzi,Li:2023yyt,Sridhar:2025kvi,Guttman:2026cnv,Ray:2026uur,Hussain:2026mxk}.
+The reduced evidence for a peak in the \twoparpeaks may also be a result of likelihood precision~\citep{Talbot:2023pex}, finite catalog size~\citep{Corelli:2026thw}, variance introduced by the number of parameter estimation samples used~\citep{Vitale-Salvatore:inprep}, or a consequence of the curse of dimensionality when an additional component in the mixture model is added.
+The shape of the primary mass distribution in this regime has continued to evolve as the size of the catalog increases~\citep{LIGOScientific:2025pvj,LIGOScientific:2026ctl}, and we expect this feature to be further resolved with future observations.
+% astro formation channels have yet to be mentioned here!
+% CHEs...
 
 \section{Derivatives test}\label{app:derivatives}
-\sa{Write at least the methodological part. Robustness to $K$ I can probably do throughout the week.}
 
-\sa{Note to Salvo: This section still needs some rewriting. Working on this, I noticed something: With the pointwise derivative test, we are asking whether the slope is positive (or negative) at a particular mass, but the locations of the features can vary across posterior draws. For example, some draws might have a peak at $17\,\Msun$, others at $19\,\Msun$, and others at $21\,\Msun$. If we calculate the probability of a positive slope at $18\,\Msun$, some draws will already have a negative slope, even though all of these draws contain a peak. Basically, the pointwise probabilities (so the bottom of Fig.~\ref{fig:m1-derivative}) do not fully account for the uncertainty in the locations of the features.
-
-To account for this, I now use the average of the median slopes of both mixture models as a heuristic to define the mass ranges within which we search for peaks/dips. Within each range, I calculate the fraction of posterior draws in which the slope changes sign and find the corresponding min/max. We can then use these draws to constrain the location of the feature.
-
-This way, we do not require the slope to change sign at the same mass across posterior draws. With this new test, we recover considerably higher probabilities for the presence of peaks/dips, particularly near $13\,\Msun$ and $20\,\Msun$.}
-
-\subsection{Identification and localization of peaks and dips}\label{app:derivatives-feature-location}
-
-To characterize the nature of the features recovered by our two models in both \oneparpeak and \twoparpeaks, we examine the slope of the primary-mass distribution, $\mathrm{d}\ln p(m_1)/\mathrm{d}\ln m_1$, across posterior realizations.
-We compute the derivative over an interval $\Delta \ln m_1 \approx 0.15\,\Msun$, and calculate the posterior probability that it is positive. Our result is robust to different choices of \textcolor{red}{$\Delta \ln m_1 \in [XX, YY]$}.
+To characterize the nature of the features recovered by our two models in both \oneparpeak and \twoparpeaks, we examine the slope of the primary-mass distribution, $s(m_1)\equiv \mathrm{d}\ln p(m_1)/\mathrm{d}\ln m_1$, across posterior realizations.
+We compute the derivative over three intervals of width $\Delta\ln m_1\simeq0.04$, $0.07$, and $0.15$, spanning 8, 16, and 32 \PixelPop bins, respectively.
+$\Delta \ln m_1 \approx 0.07$, and calculate the posterior probability that it is positive. 
+Figure~\ref{fig:m1-derivative} shows the inferred derivatives (top panels) and the corresponding posterior probabilities of a positive slope, $P(s>0)$ (bottom panels), for \oneparpeak (left) and \twoparpeaks (right) as a function of mass.
 
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{plots/m1-derivatives.pdf}
-\caption{\textcolor{red}{This is the derivative $d \ln p(m_1)/d \ln m_1$ and the probability that it is larger than zero. \sa{Need to edit legends of the plots to new GWInferno and also here we are testing the prob that the slope is gtr than 0.}}
+\caption{\textcolor{red}{This is the derivative $d \ln p(m_1)/d \ln m_1$ and the probability that it is larger than zero. }
 }
 \label{fig:m1-derivative}
 \end{figure*}
 
-Figure~\ref{fig:m1-derivative} shows the inferred derivatives of $p(m_1)$ (top panels) and the corresponding probabilities of a positive slope (bottom panels), for \oneparpeak (left) and \twoparpeaks (right) as a function of mass. We also show the same quantities for the \ac{GWTC-5} \textsc{Default} \ac{BBH} model for comparison.
+For both mixture models, the median slopes are remarkably consistent across the three choices of $\Delta\ln m_1$.
+As we increase $\Delta\ln m_1$, the derivative becomes less sensitive to small-scale fluctuations in individual posterior draws, particularly between neighboring \PixelPop bins.
+This reduces the dispersion in the inferred slopes, such that $P(s>0)$ is generally closer to zero (one) where the median slope is negative (positive).
+However, calculating the derivative over too broad a mass range can also wash out structure in $p(m_1)$.
+Throughout the main body of this \emph{Letter}, we adopt $\Delta\ln m_1\simeq0.07$ to reduce the effect of small-scale fluctuations while retaining sensitivity to structure in the primary-mass distribution.
+
+
+
+%While the bottom panels of Fig.~\ref{fig:derivatives} quantify the support for a positive slope at individual values of $m_1$, the masses at which the slope changes sign may vary across posterior draws.
+%To account for the uncertainty in the locations of the features, we instead search for changes in the sign of the derivative over finite mass intervals, as described below.
+
+\subsection{Identification and localization of peaks and dips}\label{app:derivatives-feature-location}
+
+%\sa{Note to Salvo: This section still needs some rewriting. Working on this, I noticed something: With the pointwise derivative test, we are asking whether the slope is positive (or negative) at a particular mass, but the locations of the features can vary across posterior draws. For example, some draws might have a peak at $17\,\Msun$, others at $19\,\Msun$, and others at $21\,\Msun$. If we calculate the probability of a positive slope at $18\,\Msun$, some draws will already have a negative slope, even though all of these draws contain a peak. Basically, the pointwise probabilities (so the bottom of Fig.~\ref{fig:m1-derivative}) do not fully account for the uncertainty in the locations of the features.
+
+%To account for this, I now use the average of the median slopes of both mixture models as a heuristic to define the mass ranges within which we search for peaks/dips. Within each range, I calculate the fraction of posterior draws in which the slope changes sign and find the corresponding min/max. We can then use these draws to constrain the location of the feature.
+
+%This way, we do not require the slope to change sign at the same mass across posterior draws. With this new test, we recover considerably higher probabilities for the presence of peaks/dips, particularly near $13\,\Msun$ and $20\,\Msun$.}
+
+\sa{When multiple sign changes occur within an interval, we select the maximum or minimum with the largest or smallest probability density, respectively.}
+
 
 % In both variants, the only clearly resolved transition from positive to negative slope occurs near $10\,\Msun$, corresponding to the global maximum of the primary-mass distribution. 
 % At $\sim20\,\Msun$, however, both mixture models show \emph{suggestive} evidence for an additional local maximum. 
@@ -580,9 +614,9 @@ Figure~\ref{fig:m1-derivative} shows the inferred derivatives of $p(m_1)$ (top p
 
 % \sa{Maybe show the mixing fraction plot? Probably not necessary}
 
-\section{Rates comparison}\label{app:rates}
+\section{Draws that are too close to the GWTC-5.0 baseline (aka the epsilon test)}
 
-This one we should keep. 
+\section{Rates comparison}\label{app:rates}
 
 \bibliography{draft}
 \bibliographystyle{aasjournal}
